@@ -1,0 +1,67 @@
+<!-- views/doctors/form.ejs -->
+<%
+let body = `
+<div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <span>
+                    <i class="fas ${doctor ? 'fa-edit' : 'fa-user-md'}"></i> 
+                    ${doctor ? 'Edit Dokter' : 'Tambah Dokter'}
+                </span>
+            </div>
+            <div class="card-body">
+                <form action="${doctor ? '/doctors/update/' + doctor.id : '/doctors/add'}" method="POST">
+                    <div class="row">
+                        <div class="col-12 form-group">
+                            <label>Nama Dokter <span class="required">*</span></label>
+                            <input type="text" name="name" class="form-control" 
+                                   placeholder="Masukkan nama dokter" 
+                                   value="${doctor ? doctor.name : ''}" required>
+                        </div>
+                        
+                        <div class="col-12 form-group">
+                            <label>Email <span class="required">*</span></label>
+                            <input type="email" name="email" class="form-control" 
+                                   placeholder="Masukkan email" 
+                                   value="${doctor ? doctor.email : ''}" required>
+                        </div>
+                        
+                        <div class="col-md-6 form-group">
+                            <label>Spesialis</label>
+                            <input type="text" name="specialist" class="form-control" 
+                                   placeholder="Contoh: Spesialis Jantung" 
+                                   value="${doctor ? doctor.specialist : ''}">
+                        </div>
+                        
+                        <div class="col-md-6 form-group">
+                            <label>Telepon</label>
+                            <input type="text" name="phone" class="form-control" 
+                                   placeholder="Masukkan nomor telepon" 
+                                   value="${doctor ? doctor.phone : ''}">
+                        </div>
+                        
+                        <div class="col-12 form-group">
+                            <label>Jadwal Praktek</label>
+                            <input type="text" name="schedule" class="form-control" 
+                                   placeholder="Contoh: Senin-Jumat 08:00-16:00" 
+                                   value="${doctor ? doctor.schedule : ''}">
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 mt-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan
+                        </button>
+                        <a href="/doctors" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Kembali
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+`;
+%>
+<%- include('../layout', { title: doctor ? 'Edit Dokter' : 'Tambah Dokter', body: body }) %>
